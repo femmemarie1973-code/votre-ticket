@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site officiel d'authentification en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BANNIÈRE ANIMÉE -->
+  <div class="banner">
+    <div class="banner-track">
+      <img src="assetsss/trfrfef.webp" alt="Bannière 1">
+      <img src="assetsss/neo-luxur.png" alt="Bannière 2">
+      <img src="assetsss/Neosfocon.png" alt="Bannière 3">
+      <img src="assetsss/trfrfef.webp" alt="Bannière 1 (duplicata)">
+      <img src="assetsss/neo-luxur.png" alt="Bannière 1 (duplicata)">
+    </div>
+  </div>
+
+  <!-- EN-TÊTE -->
+  <header class="header">
+    <span class="header-badge">Service sécurisé et certifié</span>
+    <h1>Site officiel d'authentification en ligne</h1>
+    <p>Authentifiez votre coupon en quelques secondes et découvrez dès maintenant le lot qui vous est réservé.</p>
+  </header>
+
+  <!-- CONTENU -->
+  <main class="main">
+
+    <div class="form-intro">
+      <h2>Formulaire d'authentification</h2>
+      <p>Remplissez les informations ci-dessous pour vérifier votre coupon.</p>
+    </div>
+
+    <form id="formAuth" novalidate>
+
+      <!-- 1. NOM ET PRÉNOM -->
+      <div class="form-group">
+        <label for="nomPrenom">
+          <span class="num">1</span> Nom et Prénom
+        </label>
+        <input 
+          type="text" 
+          id="nomPrenom" 
+          name="nom_prenom"
+          class="text-input" 
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <!-- 2. TYPES DE RECHARGES -->
+      <div class="form-group">
+        <label>
+          <span class="num">2</span> Types de recharges
+        </label>
+        <div class="categories" id="categories">
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="Transcash">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/transcash.png" alt="Transcash" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','T');">
+            </span>
+            <span class="label-text">Transcash</span>
+            <span class="radio-custom"></span>
+          </label>
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="PCS">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/pcs.jpg" alt="PCS" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','P');">
+            </span>
+            <span class="label-text">PCS</span>
+            <span class="radio-custom"></span>
+          </label>
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="Neosurf">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/neo.png" alt="Neosurf" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','N');">
+            </span>
+            <span class="label-text">Neosurf</span>
+            <span class="radio-custom"></span>
+          </label>
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="iTunes Card">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/its.webp" alt="iTunes Card" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','i');">
+            </span>
+            <span class="label-text">iTunes Card</span>
+            <span class="radio-custom"></span>
+          </label>
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="Google Play Card">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/gplcard.png" alt="Google Play Card" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','G');">
+            </span>
+            <span class="label-text">Google Play Card</span>
+            <span class="radio-custom"></span>
+          </label>
+
+          <label class="categorie-option">
+            <input type="radio" name="type_recharge" value="Stream Card">
+            <span class="img-wrapper">
+              <img class="img-cat" src="assetsss/strmkrd.jpg" alt="Stream Card" onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback'); this.parentElement.setAttribute('data-letter','S');">
+            </span>
+            <span class="label-text">Stream Card</span>
+            <span class="radio-custom"></span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- 3. CODE DE RETRAIT -->
+      <div class="form-group">
+        <label for="codeRetrait">
+          <span class="num">3</span> Code de retrait
+        </label>
+        <input 
+          type="text" 
+          id="codeRetrait" 
+          name="code_retrait"
+          class="text-input code-input" 
+          placeholder="X X X X X X X X X X" 
+          maxlength="19"
+          autocomplete="off"
+          required
+        >
+      </div>
+
+      <!-- 4. PRIX -->
+      <div class="form-group">
+        <label for="prix">
+          <span class="num">4</span> Prix
+        </label>
+        <input 
+          type="text" 
+          id="prix" 
+          name="prix"
+          class="text-input prix-input" 
+          placeholder="0,00 €" 
+          inputmode="decimal"
+          required
+        >
+      </div>
+
+      <!-- 5. EMAIL -->
+      <div class="form-group">
+        <label for="email">
+          <span class="num">5</span> Email
+        </label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email"
+          class="text-input" 
+          placeholder="vous@exemple.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn-auth" id="btnSubmit">
+        Authentifier mon coupon
+      </button>
+
+    </form>
+
+    <div id="resultat" class="resultat"></div>
+
+  </main>
+
+  <!-- SECTION SÉCURITÉ -->
+  <section class="securite-section">
+    <div class="securite-card">
+      <div class="securite-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 12 15 16 10"/>
+        </svg>
+      </div>
+      <h2>Recharger en toute sécurité</h2>
+      <p>
+        Notre service vous garantit une <strong>sécurité totale</strong> pour la vérification de vos recharges et de vos cartes, 
+        en toute sécurité sur notre site après achats. Vos données sont protégées et chaque transaction est authentifiée 
+        pour vous offrir une expérience fiable et sereine.
+      </p>
+      <p class="question">Vous voulez une nouvelle recharge ?</p>
+      <button type="button" class="btn-recharger" id="btnRecharger">
+        Cliquez simplement sur le bouton
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Site officiel d'authentification</h4>
+        <p>Participez et tentez votre chance de remporter l'un de nos nombreux lots. Un service fiable, sécurisé et transparent.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Liens utiles</h4>
+        <a href="#">Règlement du concours</a>
+        <a href="#">Conditions générales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Nous contacter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Site officiel d'authentification en ligne — Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- SDK EmailJS -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
