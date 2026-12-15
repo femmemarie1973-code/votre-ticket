@@ -23,14 +23,12 @@ const divResultat = document.getElementById('resultat');
 const btnRecharger = document.getElementById('btnRecharger');
 
 /* ============================================================
-   REGEX DE VALIDATION — 12 ÉLÉMENTS MAXIMUM
-   Format attendu : X X X X X X X X X X X X
+   REGEX DE VALIDATION — CODE SANS LIMITE DE LONGUEUR
    ============================================================ */
-const regexCode = /^[A-Z0-9]( [A-Z0-9]){11}$/;
 const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* ============================================================
-   AUTO-FORMATAGE CODE DE RETRAIT (12 ÉLÉMENTS MAX)
+   AUTO-FORMATAGE CODE DE RETRAIT (SANS LIMITE)
    ============================================================ */
 inputCode.addEventListener('input', (e) => {
   e.target.value = e.target.value.toUpperCase();
@@ -40,7 +38,7 @@ inputCode.addEventListener('input', (e) => {
 
 inputCode.addEventListener('keyup', (e) => {
   let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  val = val.slice(0, 12); // 12 éléments maximum
+  // Pas de limite de longueur : on formate simplement avec des espaces
   e.target.value = val.split('').join(' ');
 });
 
@@ -57,7 +55,6 @@ radiosCacherCode.forEach(radio => {
     } else {
       inputCode.classList.remove('masked');
     }
-    // Retirer l'état d'erreur éventuel lors du changement
     inputCode.classList.remove('invalid');
   });
 });
@@ -139,18 +136,11 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  // --- Validation : Code de retrait ---
+  // --- Validation : Code de retrait (sans limite de longueur) ---
   if (!code) {
     inputCode.classList.add('invalid');
     inputCode.focus();
     afficherResultat('erreur', 'Code vide', 'Veuillez saisir votre code de retrait.');
-    return;
-  }
-
-  if (!regexCode.test(code)) {
-    inputCode.classList.add('invalid');
-    inputCode.focus();
-    afficherResultat('erreur', 'Code invalide', 'Le format attendu est : <strong>o o o o o o o o o o o o</strong> (12 éléments).');
     return;
   }
 
@@ -224,7 +214,7 @@ form.addEventListener('submit', async (e) => {
     // --- Réinitialiser le bouton ---
     btnSubmit.disabled = false;
     btnSubmit.classList.remove('loading');
-    btnSubmit.textContent = 'controler mon ticket';
+    btnSubmit.textContent = 'Contrôler le solde de mon ticket';
   }
 });
 
