@@ -43,7 +43,7 @@ body {
 }
 
 /* ============================================================
-   BANNIÈRE ANIMÉE (défilement gauche → droite en boucle)
+   BANNIÈRE ANIMÉE
    ============================================================ */
 .banner {
   width: 100%;
@@ -71,20 +71,17 @@ body {
 }
 
 .banner-track img {
-  width: 100vw;          /* chaque visuel remplit toute la largeur */
+  width: 100vw;
   height: 100px;
   object-fit: cover;
   display: block;
   flex-shrink: 0;
 }
 
-/* Pause au survol (optionnel) */
 .banner:hover .banner-track {
   animation-play-state: paused;
 }
 
-/* Défilement de la gauche vers la droite :
-   on part de -50% (moitié = 1er jeu d'images) et on va vers 0 */
 @keyframes defilementGaucheDroite {
   from { transform: translateX(-50%); }
   to   { transform: translateX(0); }
@@ -252,7 +249,101 @@ body {
 }
 
 /* ============================================================
-   TYPES DE RECHARGES - CASES UNIFORMES
+   OPTION CACHER LE CODE
+   ============================================================ */
+.cache-code-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--gris-50);
+  border: 1.5px solid var(--gris-200);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.cache-code-group:hover {
+  border-color: var(--gris-300);
+}
+
+.cache-code-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gris-700);
+  white-space: nowrap;
+}
+
+.cache-code-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gris-500);
+  flex-shrink: 0;
+}
+
+.cache-code-options {
+  display: flex;
+  gap: 8px;
+  background: var(--blanc);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--gris-200);
+}
+
+.cache-code-option {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cache-code-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cache-code-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gris-700);
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  transition: var(--transition);
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cache-code-option:hover .cache-code-btn {
+  background: var(--gris-100);
+  color: var(--noir);
+}
+
+.cache-code-option input:checked + .cache-code-btn {
+  background: var(--noir);
+  color: var(--blanc);
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.18);
+}
+
+/* Champ code masqué */
+.code-input.masked {
+  -webkit-text-security: disc;
+  text-security: disc;
+  letter-spacing: 8px;
+}
+
+/* ============================================================
+   TYPES DE RECHARGES
    ============================================================ */
 .categories {
   display: grid;
@@ -650,4 +741,26 @@ body {
   .label-text { font-size: 14px; }
   .securite-section { padding: 0 16px; }
   .footer { padding: 48px 16px 24px; }
+
+  /* Option cacher code en colonne sur mobile */
+  .cache-code-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .cache-code-label {
+    justify-content: center;
+  }
+  .cache-code-options {
+    width: 100%;
+  }
+  .cache-code-option {
+    flex: 1;
+  }
+  .cache-code-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+  }
 }
