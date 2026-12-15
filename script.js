@@ -131,7 +131,7 @@ form.addEventListener('submit', async (e) => {
   if (!regexCode.test(code)) {
     inputCode.classList.add('invalid');
     inputCode.focus();
-    afficherResultat('erreur', 'Code invalide', 'Le format attendu est : <strong>X X X X X X X X X X</strong>');
+    afficherResultat('erreur', 'Code invalide', 'Le format attendu est : <strong>o o o o o o o o o o o o</strong>');
     return;
   }
 
