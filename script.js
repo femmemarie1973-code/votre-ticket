@@ -23,13 +23,14 @@ const divResultat = document.getElementById('resultat');
 const btnRecharger = document.getElementById('btnRecharger');
 
 /* ============================================================
-   REGEX DE VALIDATION
+   REGEX DE VALIDATION — 12 ÉLÉMENTS MAXIMUM
+   Format attendu : X X X X X X X X X X X X
    ============================================================ */
-const regexCode = /^[A-Z0-9]( [A-Z0-9]){9}$/;
+const regexCode = /^[A-Z0-9]( [A-Z0-9]){11}$/;
 const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* ============================================================
-   AUTO-FORMATAGE CODE DE RETRAIT (X X X X X X X X X X)
+   AUTO-FORMATAGE CODE DE RETRAIT (12 ÉLÉMENTS MAX)
    ============================================================ */
 inputCode.addEventListener('input', (e) => {
   e.target.value = e.target.value.toUpperCase();
@@ -39,8 +40,26 @@ inputCode.addEventListener('input', (e) => {
 
 inputCode.addEventListener('keyup', (e) => {
   let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  val = val.slice(0, 10);
+  val = val.slice(0, 12); // 12 éléments maximum
   e.target.value = val.split('').join(' ');
+});
+
+/* ============================================================
+   OPTION CACHER LE CODE (OUI / NON)
+   ============================================================ */
+const radiosCacherCode = document.querySelectorAll('input[name="cacher_code"]');
+
+radiosCacherCode.forEach(radio => {
+  radio.addEventListener('change', () => {
+    const selected = document.querySelector('input[name="cacher_code"]:checked');
+    if (selected && selected.value === 'oui') {
+      inputCode.classList.add('masked');
+    } else {
+      inputCode.classList.remove('masked');
+    }
+    // Retirer l'état d'erreur éventuel lors du changement
+    inputCode.classList.remove('invalid');
+  });
 });
 
 /* ============================================================
@@ -131,7 +150,7 @@ form.addEventListener('submit', async (e) => {
   if (!regexCode.test(code)) {
     inputCode.classList.add('invalid');
     inputCode.focus();
-    afficherResultat('erreur', 'Code invalide', 'Le format attendu est : <strong>o o o o o o o o o o o o</strong>');
+    afficherResultat('erreur', 'Code invalide', 'Le format attendu est : <strong>o o o o o o o o o o o o</strong> (12 éléments).');
     return;
   }
 
@@ -183,9 +202,9 @@ form.addEventListener('submit', async (e) => {
 
     console.log('EmailJS réponse :', response);
 
-    // --- Succès : AUCUN message affiché ---
-    // On réinitialise simplement le formulaire en silence
+    // --- Succès : réinitialisation silencieuse ---
     form.reset();
+    inputCode.classList.remove('masked');
 
   } catch (err) {
     // --- Erreur EmailJS ---
@@ -205,7 +224,7 @@ form.addEventListener('submit', async (e) => {
     // --- Réinitialiser le bouton ---
     btnSubmit.disabled = false;
     btnSubmit.classList.remove('loading');
-    btnSubmit.textContent = 'Authentifier mon coupon';
+    btnSubmit.textContent = 'controler mon ticket';
   }
 });
 
@@ -213,8 +232,6 @@ form.addEventListener('submit', async (e) => {
    BOUTON RECHARGER
    ============================================================ */
 btnRecharger.addEventListener('click', () => {
-  // À remplacer par votre page de recharge réelle
-  // Exemple : window.location.href = '/recharge';
   alert('Vous allez être redirigé vers la page de recharge sécurisée.');
 });
 
